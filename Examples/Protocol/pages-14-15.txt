@@ -1,0 +1,1 @@
+print("\n--- chaining Regular then VIP ---")anotherHighCostOrder.sendReceipt().vipGift().processPayment()Text("안녕하세요").padding().bold() Text("안녕하세요").bold().padding()

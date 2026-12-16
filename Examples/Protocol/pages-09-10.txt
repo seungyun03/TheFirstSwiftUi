@@ -1,0 +1,41 @@
+print("결제 요청: \(amount)원이 기본 계좌에서 출금됩니다.")
+    }
+}
+// ==========================================
+// struct
+// ==========================================
+struct LuxuryOrder: VIPPayMe {
+    let amount: Int
+    
+    // init이 nil을 return할 수도 있는 Optional이므로 ? 붙음
+    init?(amount: Int) {
+        if amount < 1_000_000 {
+            return nil 
+        }
+        self.amount = amount
+    }
+}
+// ==========================================
+// struct
+// ==========================================
+struct Order: PayMe {
+    let amount: Int
+}
+// ==========================================
+// factory
+// ==========================================
+struct OrderFactory {
+    static func create(amount: Int) -> PayMe {
+        // LuxuryOrder 생성 시도
+        // nil이면 ?? 뒤의 Order를 생성해서 반환
+        return LuxuryOrder(amount: amount) ?? Order(amount: amount)
+    }
+}
+print("\n--- LuxuryOrder ---")
+let highCostOrder = OrderFactory.create(amount: 2_500_000)highCostOrder.processPayment()
+print("\n--- RegularOrder ---")
+let order = OrderFactory.create(amount: 2_500)order.processPayment()
+import Foundation
+// ==========================================
+// protocol
+// ==========================================

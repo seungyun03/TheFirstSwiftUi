@@ -1,0 +1,41 @@
+print("\n--- LuxuryOrder ---")
+let highCostOrder = OrderFactory.create(amount: 2_500_000)highCostOrder.processPayment()
+print("\n--- RegularOrder ---")
+let order = OrderFactory.create(amount: 2_500)order.processPayment()
+import Foundation
+// ==========================================
+// protocol
+// ==========================================
+protocol PayMe {
+    var amount: Int { get }
+    func processPayment()
+}
+// ==========================================
+// protocol
+// ==========================================
+protocol VIPPayMe: PayMe {}
+// ==========================================
+// conditional extension
+// ==========================================
+extension PayMe where Self: VIPPayMe {
+    func processPayment() {
+        print("VIP 프리미엄 결제: \(amount)원 결제 완료.")
+    }
+    // chaining method (return: VIPPayMe)
+    func vipGift() -> VIPPayMe {
+        print("[VIP 혜택] 프리미엄 감사 선물 포함됨.")
+        return self
+    }
+}
+// ==========================================
+// extension
+// ==========================================
+extension PayMe {
+    func processPayment() {
+        print("결제 요청: \(amount)원이 기본 계좌에서 출금됩니다.")
+    }
+    // chaining method (return: PayMe)
+    func sendReceipt() -> PayMe {
+        print("전자 영수증 발급됨.")
+        return self
+    }

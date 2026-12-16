@@ -1,0 +1,30 @@
+}
+// ==========================================
+// struct
+// ==========================================
+struct LuxuryOrder: VIPPayMe {
+    let amount: Int
+    
+    // init이 nil을 return할 수도 있는 Optional이므로 ? 붙음
+    init?(amount: Int) {
+        if amount < 1_000_000 {
+            return nil 
+        }
+        self.amount = amount
+    }
+}
+// ==========================================
+// struct
+// ==========================================
+struct Order: PayMe {
+    let amount: Int
+}guard let highCostOrder = LuxuryOrder(amount: 2_500_000) else { exit(0) }
+print("\n--- chaining VIP then Regular ---")highCostOrder.vipGift().sendReceipt().processPayment()
+// guard let anotherHighCostOrder = LuxuryOrder(amount: 3_000_000) else { exit(0) }
+// print("\n--- chaining Regular then VIP ---")
+// anotherHighCostOrder.sendReceipt().vipGift().processPayment()
+// guard let highCostOrder = LuxuryOrder(amount: 2_500_000) else { exit(0) }
+// print("\n--- chaining VIP then Regular ---")
+// highCostOrder.vipGift().sendReceipt().processPayment()if let highCostOrder = LuxuryOrder(amount: 2_500_000) {
+    highCostOrder.vipGift().sendReceipt().processPayment()
+}guard let anotherHighCostOrder = LuxuryOrder(amount: 3_000_000) else { exit(0) }

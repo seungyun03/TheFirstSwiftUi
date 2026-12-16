@@ -1,0 +1,56 @@
+// protocol
+// ==========================================
+protocol PayMe {
+    var amount: Int { get }
+    // func processPayment()
+}
+// ==========================================
+// extension
+// ==========================================
+extension PayMe {
+    func processPayment() {
+        print("결제 요청: \(amount)원이 기본 계좌에서 출금됩니다.")
+    }
+}
+// ==========================================
+// struct
+// ==========================================
+struct LuxuryOrder: PayMe {
+    var amount: Int
+}
+print("\n--- LuxuryOrder ---")
+let highCostOrder = LuxuryOrder(amount: 2_500_000)highCostOrder.processPayment()
+import Foundation
+// ==========================================
+// protocol
+// ==========================================
+protocol PayMe {
+    var amount: Int { get }
+}
+// ==========================================
+// extension. if 사용
+// ==========================================
+extension PayMe {
+    func processVIPPayment() {
+        if amount >= 1_000_000 {
+            print("VIP 프리미엄 결제: \(amount)원 결제 완료.")
+        }
+    }
+}
+// ==========================================
+// extension
+// ==========================================
+extension PayMe {
+    func processPayment() {
+        print("결제 요청: \(amount)원이 기본 계좌에서 출금됩니다.")
+        processVIPPayment()
+    }
+}
+// ==========================================
+// struct
+// ==========================================
+struct LuxuryOrder: PayMe {
+    var amount: Int
+}
+print("\n--- LuxuryOrder ---")
+let highCostOrder = LuxuryOrder(amount: 2_500_000)highCostOrder.processPayment()

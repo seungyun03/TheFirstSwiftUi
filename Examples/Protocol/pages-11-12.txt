@@ -1,0 +1,58 @@
+protocol PayMe {
+    var amount: Int { get }
+    func processPayment()
+}
+// ==========================================
+// protocol
+// ==========================================
+protocol VIPPayMe: PayMe {}
+// ==========================================
+// conditional extension
+// ==========================================
+extension PayMe where Self: VIPPayMe {
+    func processPayment() {
+        print("VIP 프리미엄 결제: \(amount)원 결제 완료.")
+    }
+    // chaining method (return: VIPPayMe)
+    func vipGift() -> VIPPayMe {
+        print("[VIP 혜택] 프리미엄 감사 선물 포함됨.")
+        return self
+    }
+}
+// ==========================================
+// extension
+// ==========================================
+extension PayMe {
+    func processPayment() {
+        print("결제 요청: \(amount)원이 기본 계좌에서 출금됩니다.")
+    }
+    // chaining method (return: PayMe)
+    func sendReceipt() -> PayMe {
+        print("전자 영수증 발급됨.")
+        return self
+    }
+}
+// ==========================================
+// struct
+// ==========================================
+struct LuxuryOrder: VIPPayMe {
+    let amount: Int
+    
+    // init이 nil을 return할 수도 있는 Optional이므로 ? 붙음
+    init?(amount: Int) {
+        if amount < 1_000_000 {
+            return nil 
+        }
+        self.amount = amount
+    }
+}
+// ==========================================
+// struct
+// ==========================================
+struct Order: PayMe {
+    let amount: Int
+}guard let highCostOrder = LuxuryOrder(amount: 2_500_000) else { exit(0) }
+print("\n--- chaining VIP then Regular ---")highCostOrder.vipGift().sendReceipt().processPayment()
+// guard let anotherHighCostOrder = LuxuryOrder(amount: 3_000_000) else { exit(0) }
+// print("\n--- chaining Regular then VIP ---")
+// anotherHighCostOrder.sendReceipt().vipGift().processPayment()
