@@ -10,6 +10,10 @@ struct ContentView: View {
                 Text("Hello, world!")
                 Text("안녕하세요")
             }
+            Button(action: {}) {
+                Text("눌러주세요")
+            }
+            Button("또 눌러주세요", action: {})
         }
         .padding()
     }
