@@ -18,7 +18,9 @@ struct ContentView: View {
             }) {
                 Text("눌러주세요")
             }
-            Button("또 눌러주세요", action: {})
+            Button("또 눌러주세요", action: {
+                secondText = "눌렸습니다"
+            })
         }
         .padding()
     }
