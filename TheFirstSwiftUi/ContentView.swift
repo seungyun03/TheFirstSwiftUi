@@ -2,12 +2,14 @@ import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        HStack {
+        VStack {
             Image(systemName: "globe")
                 .imageScale(.large)
                 .foregroundStyle(.tint)
-            Text("Hello, world!")
-            Text("Hello, world!")
+            HStack {
+                Text("Hello, world!")
+                Text("안녕하세요")
+            }
         }
         .padding()
     }
